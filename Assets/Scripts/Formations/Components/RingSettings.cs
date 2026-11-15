@@ -2,7 +2,8 @@ using Unity.Entities;
 
 namespace SwarmLab.Formations.Components
 {
-    public struct SphereFormationRequest : IComponentData
+    public struct RingSettings : IComponentData
     {
+        public float Radius;
     }
 }

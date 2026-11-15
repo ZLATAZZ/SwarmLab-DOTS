@@ -43,9 +43,9 @@ namespace SwarmLab.Formations.Presentation
             RequestFormation<SquareFormationRequest>();
         }
 
-        public void RequestSphere()
+        public void RequestRing()
         {
-            RequestFormation<SphereFormationRequest>();
+            RequestFormation<RingFormationRequest>();
         }
 
         private void RequestFormation<T>() where T : unmanaged, IComponentData
@@ -67,7 +67,7 @@ namespace SwarmLab.Formations.Presentation
         {
             RemoveRequestIfPresent<IdleClusterFormationRequest>(formationEntity);
             RemoveRequestIfPresent<SquareFormationRequest>(formationEntity);
-            RemoveRequestIfPresent<SphereFormationRequest>(formationEntity);
+            RemoveRequestIfPresent<RingFormationRequest>(formationEntity);
         }
 
         private void RemoveRequestIfPresent<T>(Entity formationEntity) where T : unmanaged, IComponentData
