@@ -149,8 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwarmLab.Simulation.Authoring.RobotSpawnerAuthoring
   _robotPrefab: {fileID: 2400384071441843660, guid: 2155fcb297bfb4a429e73781606e75a4, type: 3}
-  _initialNumberOfRobots: 1000
-  _spawnCenter: {x: 0, y: 0, z: 0}
+  _initialNumberOfRobots: 100000
 --- !u!4 &614196398
 Transform:
   m_ObjectHideFlags: 0
@@ -224,7 +223,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75af27acb1721bd4c91eaa63f74a77a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwarmLab.Formations.Authoring.IdleClusterSettingsAuthoring
-  _radius: 1
+  _radius: 6
 --- !u!114 &2057708550
 MonoBehaviour:
   m_ObjectHideFlags: 0
