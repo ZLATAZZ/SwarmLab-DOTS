@@ -3,7 +3,6 @@ using Unity.Burst;
 using Unity.Entities;
 using Unity.Mathematics;
 using Unity.Transforms;
-using UnityEngine;
 
 namespace SwarmLab.Simulation.Jobs
 {
@@ -14,29 +13,47 @@ namespace SwarmLab.Simulation.Jobs
 
         public float DeltaTime;
 
-        private void Execute(ref LocalTransform transform, in RobotMovement movement, in RobotTarget target)
+        private void Execute(
+            ref LocalTransform transform,
+            ref RobotVelocity velocity,
+            in RobotMovement movement,
+            in RobotTarget target)
         {
             float3 toTarget = target.Position - transform.Position;
             float distanceSquared = math.lengthsq(toTarget);
+
             float arrivalThresholdSquared = ArrivalThreshold * ArrivalThreshold;
 
             if (distanceSquared <= arrivalThresholdSquared)
             {
                 transform.Position = target.Position;
+                velocity.Value = float3.zero;
                 return;
             }
 
             float distance = math.sqrt(distanceSquared);
-            float movementDistance = movement.Speed * DeltaTime;
+            float3 desiredDirection = toTarget / distance;
+            float3 desiredVelocity = desiredDirection * movement.Speed;
 
-            if (movementDistance >= distance)
+            float smoothing = 1.0f - math.exp(-movement.SteeringStrength * DeltaTime);
+
+            velocity.Value = math.lerp(
+                velocity.Value,
+                desiredVelocity,
+                smoothing);
+
+            float3 displacement = velocity.Value * DeltaTime;
+
+            float movementTowardsTarget = math.dot(displacement, desiredDirection);
+
+            if (movementTowardsTarget >= distance)
             {
                 transform.Position = target.Position;
+                velocity.Value = float3.zero;
                 return;
             }
 
-            float3 direction = toTarget / distance;
-            transform.Position += direction * movementDistance;
+            transform.Position += displacement;
         }
     }
 }

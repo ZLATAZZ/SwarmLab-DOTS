@@ -11,11 +11,14 @@ namespace SwarmLab.Simulation.Baking
             Entity entity = GetEntity(TransformUsageFlags.Dynamic);
 
             AddComponent<RobotTag>(entity);
+
             AddComponent(entity, new RobotIndex
             {
                 Value = 0
             });
+
             AddComponent<RobotTarget>(entity);
+            AddComponent<RobotVelocity>(entity);
         }
     }
 }

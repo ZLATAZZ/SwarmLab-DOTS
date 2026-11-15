@@ -7,8 +7,7 @@ namespace SwarmLab.Simulation.Systems
     [BurstCompile]
     public partial struct RobotMovementSystem : ISystem
     {
-        private const float ArrivalThreshold = 0.01f;
-
+        [BurstCompile]
         public void OnUpdate(ref SystemState state)
         {
             var job = new RobotMovementJob

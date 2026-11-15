@@ -1,6 +1,6 @@
-using Unity.Entities;
 using SwarmLab.Simulation.Authoring;
 using SwarmLab.Simulation.Components;
+using Unity.Entities;
 
 namespace SwarmLab.Simulation.Baking
 {
@@ -10,9 +10,10 @@ namespace SwarmLab.Simulation.Baking
         {
             Entity entity = GetEntity(TransformUsageFlags.Dynamic);
 
-            AddComponent(entity, new RobotMovement 
-            { 
-                Speed = authoring.Speed 
+            AddComponent(entity, new RobotMovement
+            {
+                Speed = authoring.Speed,
+                SteeringStrength = authoring.SteeringStrength
             });
         }
     }
