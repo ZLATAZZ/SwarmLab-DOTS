@@ -1,9 +1,12 @@
 using SwarmLab.Simulation.Jobs;
 using Unity.Burst;
 using Unity.Entities;
+using Unity.Transforms;
 
 namespace SwarmLab.Simulation.Systems
 {
+    [UpdateInGroup(typeof(SimulationSystemGroup))]
+    [UpdateBefore(typeof(TransformSystemGroup))]
     [BurstCompile]
     public partial struct RobotMovementSystem : ISystem
     {
