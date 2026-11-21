@@ -180,8 +180,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwarmLab.Rendering.Lod.Authoring.RobotLodAuthoring
   _referencePoint: {fileID: 169394950}
-  _mediumDistance: 30
-  _farDistance: 90
+  _mediumDistance: 12
+  _farDistance: 22
   _nearLod: {fileID: 8611631553792689020, guid: a9b8822ab44f0c24e8e6a6775b0f5d18, type: 3}
   _mediumLod: {fileID: 9167559842635233777, guid: 9941550cf8954ca40868afdfab57b72d, type: 3}
   _farLod: {fileID: 4218065372991879755, guid: 57936fc191cbc354b96955833b0bd4c7, type: 3}
