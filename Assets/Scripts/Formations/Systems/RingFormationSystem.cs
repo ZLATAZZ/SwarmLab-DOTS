@@ -40,7 +40,8 @@ namespace SwarmLab.Formations.Systems
             var job = new RingFormationJob
             {
                 Center = formationOrigin.Position,
-                Radius = formationSettings.Radius,
+                InnerRadius = formationSettings.Radius,
+                Spacing = formationSettings.Spacing,
                 RobotCount = robotCount
             };
 

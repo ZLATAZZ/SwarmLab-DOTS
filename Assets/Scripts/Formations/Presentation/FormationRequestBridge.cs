@@ -1,7 +1,7 @@
-using SwarmLab.Formations.Components;
-using SwarmLab.Simulation.Components;
 using System;
 using System.Collections;
+using SwarmLab.Formations.Components;
+using SwarmLab.Simulation.Components;
 using Unity.Entities;
 using UnityEngine;
 
@@ -15,27 +15,52 @@ namespace SwarmLab.Formations.Presentation
 
         private World _world;
         private bool _isReady;
+        private bool _queriesCreated;
 
-        public event Action<string> FormationRequestSubmitted;
-        public string LastSubmittedFormationName { get; private set; }
+        public event Action<FormationKind> FormationRequestSubmitted;
+
+        public FormationKind? LastSubmittedFormation { get; private set; }
 
         private IEnumerator Start()
         {
-            while (World.DefaultGameObjectInjectionWorld == null)
+            while (World.DefaultGameObjectInjectionWorld == null || !World.DefaultGameObjectInjectionWorld.IsCreated)
             {
                 yield return null;
             }
 
-            _entityManager = World.DefaultGameObjectInjectionWorld.EntityManager;
+            _world = World.DefaultGameObjectInjectionWorld;
+            _entityManager = _world.EntityManager;
 
             _formationQuery = _entityManager.CreateEntityQuery(ComponentType.ReadOnly<FormationOrigin>());
 
             _robotQuery = _entityManager.CreateEntityQuery(ComponentType.ReadOnly<RobotTag>());
 
-            while (_formationQuery.CalculateEntityCount() != 1 || _robotQuery.CalculateEntityCount() == 0)
+            _queriesCreated = true;
+
+            while (_world.IsCreated)
             {
+                int formationCount = _formationQuery.CalculateEntityCount();
+
+                if (formationCount > 1)
+                {
+                    Debug.LogError("Expected exactly one FormationOrigin entity, but found multiple.", this);
+                    yield break;
+                }
+
+                if (formationCount == 1 && _robotQuery.CalculateEntityCount() > 0)
+                {
+                    break;
+                }
+
                 yield return null;
             }
+
+            if (!_world.IsCreated)
+            {
+                yield break;
+            }
+
+            _isReady = true;
 
             RequestIdleCluster();
         }
@@ -55,11 +80,18 @@ namespace SwarmLab.Formations.Presentation
             RequestFormation<RingFormationRequest>(FormationKind.Ring);
         }
 
-        private void RequestFormation<T>(FormationKind name) where T : unmanaged, IComponentData
+        private void RequestFormation<T>(FormationKind kind) where T : unmanaged, IComponentData
         {
+            if (!_isReady || _world == null || !_world.IsCreated)
+            {
+                Debug.LogWarning("Formation ECS world is not ready.", this);
+                return;
+            }
+
             if (_formationQuery.CalculateEntityCount() != 1)
             {
-                Debug.LogError("Expected exactly one FormationOrigin entity.");
+                Debug.LogError("Expected exactly one FormationOrigin entity.", this);
+
                 return;
             }
 
@@ -69,9 +101,8 @@ namespace SwarmLab.Formations.Presentation
 
             _entityManager.AddComponent<T>(formationEntity);
 
-            LastSubmittedFormationName = name.ToString();
-            FormationRequestSubmitted?.Invoke(name.ToString());
-
+            LastSubmittedFormation = kind;
+            FormationRequestSubmitted?.Invoke(kind);
         }
 
         private void ClearPendingRequests(Entity formationEntity)
@@ -87,6 +118,21 @@ namespace SwarmLab.Formations.Presentation
             {
                 _entityManager.RemoveComponent<T>(formationEntity);
             }
+        }
+
+        private void OnDestroy()
+        {
+            _isReady = false;
+
+            if (!_queriesCreated || _world == null || !_world.IsCreated)
+            {
+                return;
+            }
+
+            _formationQuery.Dispose();
+            _robotQuery.Dispose();
+
+            _queriesCreated = false;
         }
     }
 }

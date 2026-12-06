@@ -143,8 +143,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 169394949}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.2, y: 1, z: -13.6}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 11.6, y: 1, z: -29.66}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -278,7 +278,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5154e1453dee6d545a99b38749297c5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwarmLab.Formations.Authoring.SquareSettingsAuthoring
-  _spacing: 0.03
+  _spacing: 0.85
 --- !u!114 &2057708548
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -291,7 +291,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cab531d13eba22a47b353ae0f3fb96a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwarmLab.Formations.Authoring.SphereSettingsAuthoring
-  _radius: 6
+  _radius: 4
+  _spacing: 0.85
 --- !u!114 &2057708549
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -304,7 +305,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75af27acb1721bd4c91eaa63f74a77a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwarmLab.Formations.Authoring.IdleClusterSettingsAuthoring
-  _radius: 6
+  _radius: 10
 --- !u!114 &2057708550
 MonoBehaviour:
   m_ObjectHideFlags: 0

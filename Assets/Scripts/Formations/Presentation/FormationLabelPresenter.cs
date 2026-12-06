@@ -10,9 +10,24 @@ namespace SwarmLab.Formations.Presentation
 
         private void OnEnable()
         {
+            if (_requestBridge == null || _formationLabel == null)
+            {
+                Debug.LogError("FormationLabelPresenter: Required references are not assigned.", this);
+
+                enabled = false;
+                return;
+            }
+
             _requestBridge.FormationRequestSubmitted += UpdateLabel;
 
-            UpdateLabel(_requestBridge.LastSubmittedFormationName);
+            if (_requestBridge.LastSubmittedFormation.HasValue)
+            {
+                UpdateLabel(_requestBridge.LastSubmittedFormation.Value);
+            }
+            else
+            {
+                _formationLabel.text = "Waiting...";
+            }
         }
 
         private void OnDisable()
@@ -23,9 +38,9 @@ namespace SwarmLab.Formations.Presentation
             }
         }
 
-        private void UpdateLabel(string formationName)
+        private void UpdateLabel(FormationKind kind)
         {
-            _formationLabel.text = formationName == null ? "Waiting..." : $"{formationName}";
+            _formationLabel.text = kind.ToString();
         }
     }
 }

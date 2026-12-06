@@ -12,7 +12,8 @@ namespace SwarmLab.Formations.Baking
 
             AddComponent(entity, new RingSettings
             {
-                Radius = authoring.Radius
+                Radius = authoring.Radius,
+                Spacing = authoring.Spacing
             });
         }
     }
