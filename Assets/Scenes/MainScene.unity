@@ -559,8 +559,6 @@ GameObject:
   - component: {fileID: 330585545}
   - component: {fileID: 330585544}
   - component: {fileID: 330585547}
-  - component: {fileID: 89575112211}
-  - component: {fileID: 89575112212}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -686,36 +684,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!114 &89575112211
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 330585543}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 698a180b4b724cde8749a81e15e06041, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmLab.Formations.Presentation.FormationCameraFramer
-  _requestBridge: {fileID: 1662836126}
-  _safeViewport: {x: 0.04, y: 0.08, width: 0.64, height: 0.84}
-  _visualPadding: 1
-  _minimumDistance: 6
-  _smoothTime: 0.6
-  _allowZoomIn: 0
---- !u!114 &89575112212
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 330585543}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4a2d186127f44e9bb289daf85e0a4b92, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmLab.Rendering.Lod.Presentation.RobotLodCameraSync
 --- !u!1 &367394938
 GameObject:
   m_ObjectHideFlags: 0
