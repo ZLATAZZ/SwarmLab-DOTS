@@ -182,9 +182,9 @@ MonoBehaviour:
   _referencePoint: {fileID: 169394950}
   _mediumDistance: 12
   _farDistance: 22
-  _nearLod: {fileID: 8611631553792689020, guid: a9b8822ab44f0c24e8e6a6775b0f5d18, type: 3}
-  _mediumLod: {fileID: 9167559842635233777, guid: 9941550cf8954ca40868afdfab57b72d, type: 3}
-  _farLod: {fileID: 4218065372991879755, guid: 57936fc191cbc354b96955833b0bd4c7, type: 3}
+  _nearLod: {fileID: 8611631553792689020, guid: a471f16927ae48a4ba5c1f792174edab, type: 3}
+  _mediumLod: {fileID: 9167559842635233777, guid: 2d1f758c80f04f518d28bdd37e157c3e, type: 3}
+  _farLod: {fileID: 4218065372991879755, guid: b3e8c1f07c0a446894c1e19a27c6bb21, type: 3}
 --- !u!4 &498870089
 Transform:
   m_ObjectHideFlags: 0
@@ -229,7 +229,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02a0c8cfbc9d8ec46aabcc695a45585b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwarmLab.Simulation.Authoring.RobotSpawnerAuthoring
-  _robotPrefab: {fileID: 2400384071441843660, guid: 2155fcb297bfb4a429e73781606e75a4, type: 3}
+  _robotPrefab: {fileID: 2400384071441843660, guid: 7ad5b08fb0d6466a91e10813b6a27ca1, type: 3}
   _initialNumberOfRobots: 1000
 --- !u!4 &614196398
 Transform:
