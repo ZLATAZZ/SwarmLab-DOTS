@@ -1,6 +1,7 @@
-using System.Collections;
 using SwarmLab.Formations.Components;
 using SwarmLab.Simulation.Components;
+using System;
+using System.Collections;
 using Unity.Entities;
 using UnityEngine;
 
@@ -11,6 +12,12 @@ namespace SwarmLab.Formations.Presentation
         private EntityManager _entityManager;
         private EntityQuery _formationQuery;
         private EntityQuery _robotQuery;
+
+        private World _world;
+        private bool _isReady;
+
+        public event Action<string> FormationRequestSubmitted;
+        public string LastSubmittedFormationName { get; private set; }
 
         private IEnumerator Start()
         {
@@ -35,20 +42,20 @@ namespace SwarmLab.Formations.Presentation
 
         public void RequestIdleCluster()
         {
-            RequestFormation<IdleClusterFormationRequest>();
+            RequestFormation<IdleClusterFormationRequest>(FormationKind.Cluster);
         }
 
         public void RequestSquare()
         {
-            RequestFormation<SquareFormationRequest>();
+            RequestFormation<SquareFormationRequest>(FormationKind.Square);
         }
 
         public void RequestRing()
         {
-            RequestFormation<RingFormationRequest>();
+            RequestFormation<RingFormationRequest>(FormationKind.Ring);
         }
 
-        private void RequestFormation<T>() where T : unmanaged, IComponentData
+        private void RequestFormation<T>(FormationKind name) where T : unmanaged, IComponentData
         {
             if (_formationQuery.CalculateEntityCount() != 1)
             {
@@ -61,6 +68,10 @@ namespace SwarmLab.Formations.Presentation
             ClearPendingRequests(formationEntity);
 
             _entityManager.AddComponent<T>(formationEntity);
+
+            LastSubmittedFormationName = name.ToString();
+            FormationRequestSubmitted?.Invoke(name.ToString());
+
         }
 
         private void ClearPendingRequests(Entity formationEntity)
