@@ -5,20 +5,24 @@ using UnityEngine;
 
 namespace SwarmLab.Formations.Presentation
 {
-    // Frames the selected formation, not every robot. No per-entity camera polling.
+    // Frames formation bounds rather than iterating over individual robots.
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Camera))]
     public sealed class FormationCameraFramer : MonoBehaviour
     {
         [SerializeField] private FormationRequestBridge _requestBridge;
         [SerializeField] private Rect _safeViewport = new Rect(0.04f, 0.08f, 0.64f, 0.84f);
+
         [Min(0f)]
         [SerializeField] private float _visualPadding = 1f;
+
         [Min(0.1f)]
         [SerializeField] private float _minimumDistance = 6f;
+
         [Min(0.01f)]
         [SerializeField] private float _smoothTime = 0.6f;
-        [Tooltip("Leave disabled to keep moving robots visible while changing to a smaller formation.")]
+
+        [Tooltip("Leave disabled to avoid cropping robots while changing to a smaller formation.")]
         [SerializeField] private bool _allowZoomIn;
 
         private Camera _camera;
@@ -27,28 +31,43 @@ namespace SwarmLab.Formations.Presentation
         private Vector3 _frameCenter;
         private Vector3 _frameHalfExtents;
         private float _lastAspect;
+        private Quaternion _lastRotation;
         private bool _hasTarget;
+        private bool _configurationValid;
 
         private void Awake()
         {
             _camera = GetComponent<Camera>();
 
-            if (_requestBridge == null || _camera.orthographic ||
-                Quaternion.Angle(transform.rotation, Quaternion.identity) > 0.1f ||
-                _safeViewport.width <= 0f || _safeViewport.height <= 0f ||
+            if (_requestBridge == null)
+            {
+                Debug.LogError("FormationCameraFramer: FormationRequestBridge is not assigned.", this);
+                enabled = false;
+                return;
+            }
+
+            if (_camera == null || _camera.orthographic)
+            {
+                Debug.LogError("FormationCameraFramer: A perspective Camera is required.", this);
+                enabled = false;
+                return;
+            }
+
+            if (_safeViewport.width <= 0f || _safeViewport.height <= 0f ||
                 _safeViewport.xMin < 0f || _safeViewport.yMin < 0f ||
                 _safeViewport.xMax > 1f || _safeViewport.yMax > 1f)
             {
-                Debug.LogError(
-                    "FormationCameraFramer requires a FormationRequestBridge, a +Z-facing perspective camera, and a valid viewport rectangle.",
-                    this);
+                Debug.LogError("FormationCameraFramer: Safe Viewport must be a non-empty rectangle inside [0, 1].", this);
                 enabled = false;
+                return;
             }
+
+            _configurationValid = true;
         }
 
         private void OnEnable()
         {
-            if (_requestBridge == null)
+            if (!_configurationValid)
             {
                 return;
             }
@@ -154,7 +173,8 @@ namespace SwarmLab.Formations.Presentation
                 return;
             }
 
-            if (Mathf.Abs(_camera.aspect - _lastAspect) > 0.001f)
+            if (Mathf.Abs(_camera.aspect - _lastAspect) > 0.001f ||
+                Quaternion.Angle(transform.rotation, _lastRotation) > 0.01f)
             {
                 CalculateTargetPosition();
             }
@@ -170,29 +190,53 @@ namespace SwarmLab.Formations.Presentation
 
         private void CalculateTargetPosition()
         {
-            float tangentVertical = Mathf.Tan(_camera.fieldOfView * Mathf.Deg2Rad * 0.5f);
-            float tangentHorizontal = tangentVertical * _camera.aspect;
+            float tanVertical = Mathf.Tan(_camera.fieldOfView * Mathf.Deg2Rad * 0.5f);
+            float tanHorizontal = tanVertical * _camera.aspect;
 
-            float requiredDistance = _frameHalfExtents.z + Mathf.Max(
-                _frameHalfExtents.x / (_safeViewport.width * tangentHorizontal),
-                _frameHalfExtents.y / (_safeViewport.height * tangentVertical));
+            Vector3 right = transform.right;
+            Vector3 up = transform.up;
+            Vector3 forward = transform.forward;
 
-            float distance = Mathf.Max(requiredDistance, _minimumDistance);
+            float halfWidth = Mathf.Abs(right.x) * _frameHalfExtents.x +
+                              Mathf.Abs(right.y) * _frameHalfExtents.y +
+                              Mathf.Abs(right.z) * _frameHalfExtents.z;
+
+            float halfHeight = Mathf.Abs(up.x) * _frameHalfExtents.x +
+                               Mathf.Abs(up.y) * _frameHalfExtents.y +
+                               Mathf.Abs(up.z) * _frameHalfExtents.z;
+
+            float halfDepth = Mathf.Abs(forward.x) * _frameHalfExtents.x +
+                              Mathf.Abs(forward.y) * _frameHalfExtents.y +
+                              Mathf.Abs(forward.z) * _frameHalfExtents.z;
+
+            float horizontalOffset = 2f * Mathf.Abs(_safeViewport.center.x - 0.5f) * tanHorizontal * halfDepth;
+            float verticalOffset = 2f * Mathf.Abs(_safeViewport.center.y - 0.5f) * tanVertical * halfDepth;
+
+            float requiredDistance = halfDepth + Mathf.Max(
+                (halfWidth + horizontalOffset) / (_safeViewport.width * tanHorizontal),
+                (halfHeight + verticalOffset) / (_safeViewport.height * tanVertical));
+
+            float distance = Mathf.Max(
+                requiredDistance,
+                _minimumDistance,
+                halfDepth + _camera.nearClipPlane + 0.1f);
 
             if (!_allowZoomIn)
             {
-                distance = Mathf.Max(distance, _frameCenter.z - transform.position.z);
+                float currentDistance = Vector3.Dot(_frameCenter - transform.position, forward);
+                distance = Mathf.Max(distance, currentDistance);
             }
 
-            float xOffset = (0.5f - _safeViewport.center.x) * 2f * distance * tangentHorizontal;
-            float yOffset = (0.5f - _safeViewport.center.y) * 2f * distance * tangentVertical;
+            float xOffset = (_safeViewport.center.x - 0.5f) * 2f * distance * tanHorizontal;
+            float yOffset = (_safeViewport.center.y - 0.5f) * 2f * distance * tanVertical;
 
-            _targetPosition = new Vector3(
-                _frameCenter.x + xOffset,
-                _frameCenter.y + yOffset,
-                _frameCenter.z - distance);
+            _targetPosition = _frameCenter
+                - forward * distance
+                - right * xOffset
+                - up * yOffset;
 
             _lastAspect = _camera.aspect;
+            _lastRotation = transform.rotation;
         }
 
         private static bool TryGetSingleton<T>(EntityManager manager, out T value) where T : unmanaged, IComponentData
