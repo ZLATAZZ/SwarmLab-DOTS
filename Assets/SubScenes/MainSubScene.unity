@@ -180,8 +180,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwarmLab.Rendering.Lod.Authoring.RobotLodAuthoring
   _referencePoint: {fileID: 169394950}
-  _mediumDistance: 12
-  _farDistance: 22
+  _mediumDistance: 35
+  _farDistance: 45
   _nearLod: {fileID: 8611631553792689020, guid: a471f16927ae48a4ba5c1f792174edab, type: 3}
   _mediumLod: {fileID: 9167559842635233777, guid: 2d1f758c80f04f518d28bdd37e157c3e, type: 3}
   _farLod: {fileID: 4218065372991879755, guid: b3e8c1f07c0a446894c1e19a27c6bb21, type: 3}
@@ -230,7 +230,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwarmLab.Simulation.Authoring.RobotSpawnerAuthoring
   _robotPrefab: {fileID: 2400384071441843660, guid: 7ad5b08fb0d6466a91e10813b6a27ca1, type: 3}
-  _initialNumberOfRobots: 1000
+  _initialNumberOfRobots: 100000
 --- !u!4 &614196398
 Transform:
   m_ObjectHideFlags: 0
