@@ -4,6 +4,8 @@ A Unity DOTS/ECS technical demo that spawns and animates robot swarms, generates
 
 **Focus:** data-oriented simulation, Burst-compiled jobs, ECS architecture, and practical rendering trade-offs. This is an engineering/portfolio demo, not a finished game.
 
+https://github.com/user-attachments/assets/533fc961-e0cb-463d-8b3c-22e2911e8106
+
 ## Features
 
 - **ECS spawning:** a baked entity prefab is instantiated through an Entity Command Buffer (ECB); each robot receives a stable `RobotIndex`.
