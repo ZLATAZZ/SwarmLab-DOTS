@@ -153,8 +153,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 74.943, y: -2.885}
-  m_SizeDelta: {x: 149.889, y: 44.23}
+  m_AnchoredPosition: {x: 88.592, y: -0.777}
+  m_SizeDelta: {x: 115.88, y: 40.015}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &76295567
 MonoBehaviour:
@@ -203,10 +203,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
+  m_fontSize: 35.8
   m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -1152,7 +1152,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1662836126}
         m_TargetAssemblyTypeName: SwarmLab.Formations.Presentation.FormationRequestBridge,
-          Assembly-CSharp
+          SwarmLab.Formations
         m_MethodName: RequestRing
         m_Mode: 1
         m_Arguments:
@@ -1524,7 +1524,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1662836126}
         m_TargetAssemblyTypeName: SwarmLab.Formations.Presentation.FormationRequestBridge,
-          Assembly-CSharp
+          SwarmLab.Formations
         m_MethodName: RequestSquare
         m_Mode: 1
         m_Arguments:
@@ -1649,7 +1649,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2cf602fd533ab3f43ae71af4133e0ceb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmLab.Simulation.Presentation.FrameMetricsPresenter
+  m_EditorClassIdentifier: SwarmLab.Formations::SwarmLab.Simulation.Presentation.FrameMetricsPresenter
   _fpsValue: {fileID: 1008426466}
   _frameValue: {fileID: 76295567}
 --- !u!1 &1457882724
@@ -1801,7 +1801,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4cdf4e6598864434196afb6b6e906347, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmLab.Simulation.Presentation.RobotCountLabel
+  m_EditorClassIdentifier: SwarmLab.Simulation::SwarmLab.Simulation.Presentation.RobotCountLabel
 --- !u!1 &1464766440
 GameObject:
   m_ObjectHideFlags: 0
@@ -1970,7 +1970,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 35d3369117729c143aa115ff37c130ab, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmLab.Formations.Presentation.FormationRequestBridge
+  m_EditorClassIdentifier: SwarmLab.Formations::SwarmLab.Formations.Presentation.FormationRequestBridge
 --- !u!4 &1662836127
 Transform:
   m_ObjectHideFlags: 0
@@ -2074,7 +2074,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 041649ca819cca74ab768d07bcb99856, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmLab.Formations.Presentation.FormationLabelPresenter
+  m_EditorClassIdentifier: SwarmLab.Formations::SwarmLab.Formations.Presentation.FormationLabelPresenter
   _requestBridge: {fileID: 1662836126}
   _formationLabel: {fileID: 293467048}
 --- !u!1 &2067588274
@@ -2161,7 +2161,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1662836126}
         m_TargetAssemblyTypeName: SwarmLab.Formations.Presentation.FormationRequestBridge,
-          Assembly-CSharp
+          SwarmLab.Formations
         m_MethodName: RequestIdleCluster
         m_Mode: 1
         m_Arguments:
