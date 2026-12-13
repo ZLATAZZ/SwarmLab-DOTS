@@ -1,6 +1,6 @@
 # SwarmLab-DOTS
 
-A Unity DOTS/ECS technical demo that spawns and animates robot swarms, generates formations, and selects between three mesh-detail levels. The included scene is configured for **100,000 robot entities**.
+A Unity DOTS/ECS technical demo that spawns and animates robot swarms, generates formations, and selects between three mesh-detail levels. The project supports demonstration configurations for **1,000, 10,000, and 100,000 robot entities**. The checked-in scene currently starts with **1,000 robots**.
 
 **Focus:** data-oriented simulation, Burst-compiled jobs, ECS architecture, and practical rendering trade-offs. This is an engineering/portfolio demo, not a finished game.
 
@@ -90,15 +90,53 @@ The main scene references `Assets/SubScenes/MainSubScene.unity`, which holds the
 
 ### Robot counts
 
-The checked-in SubScene starts with **100,000 robots**, which may be demanding on some machines. For a smaller workload, open `MainSubScene` in the Editor, select **RobotSpawner**, and change `RobotSpawnerAuthoring > Initial Number Of Robots` to **1,000** or **10,000** before entering Play Mode.
+The checked-in SubScene starts with **1,000 robots**. To demonstrate **10,000** or **100,000**, open `Assets/SubScenes/MainSubScene.unity` in the Editor, select **RobotSpawner**, and change `RobotSpawnerAuthoring > Initial Number Of Robots` before entering Play Mode. Higher counts may be demanding on some machines.
 
 The robot count is an **authoring setting**, not an in-game button or live respawn control. Change it between runs.
 
 ### LOD configuration
 
-The `RobotLodSettings` GameObject in `MainSubScene` exposes the near/medium/far mesh references, a reference transform, and distance thresholds. The checked-in thresholds are **35** and **45** Unity units.
+The `RobotLodSettings` GameObject in `MainSubScene` exposes the near/medium/far mesh references, a reference transform, and distance thresholds. The **checked-in 1K preset** uses **Medium Distance = 55** and **Far Distance = 65** Unity units. Distance thresholds are measured from the LOD reference point, not from the camera unless the two positions are explicitly matched.
 
-**Known limitation:** the reference transform position is captured during baking. The LOD system does **not** follow the runtime camera automatically. Moving the Game view or Scene view camera alone does not change the LOD reference position. The demo therefore illustrates mesh selection relative to a fixed configured point, not fully dynamic camera-relative LOD.
+**Camera and LOD limitations:**
+
+- The LOD reference position is copied from `MainCameraReferencePosition` to an ECS component **during SubScene baking**. It is not updated from the camera or reference Transform every runtime frame.
+- The Main Camera (`Assets/Scenes/MainScene.unity`) and `MainCameraReferencePosition` (`Assets/SubScenes/MainSubScene.unity`) are **separate objects**. For the recorded demo presets, they are manually set to the same position in Edit Mode before baking and entering Play Mode.
+- Moving the camera during Play Mode changes the view **but does not update the LOD reference position**. LOD selection is recalculated relative to the **fixed baked position**. Editing a reference Transform at runtime alone does not synchronize ECS LOD; a refreshed bake or an explicitly implemented runtime synchronization system would be needed.
+- The camera has **no automatic framing or zoom** based on entity count or formation bounds. Different formations can occupy very different extents, so framing is configured manually. There is no runtime camera-follow or camera-to-LOD synchronization feature.
+
+This is a fixed-reference custom mesh-LOD demonstration, **not** a dynamic camera-relative LOD solution.
+
+## Demo Configurations
+
+These are the **manually selected configurations used for the demo captures** at three different population sizes. They are provided to reproduce the **scene layout and camera framing**, not as guaranteed FPS benchmarks. **The repository currently opens with the 1K preset**; 10K and 100K are alternative configurations to apply in the Unity Editor.
+
+| Setting | 1K (checked-in default) | 10K | 100K |
+| --- | ---: | ---: | ---: |
+| Robot Count | 1,000 | 10,000 | 100,000 |
+| Formation Origin | (0, 0, 0) | (0, 0, 0) | (0, 0, 0) |
+| Cluster Radius | 15 | 30 | 120 |
+| Ring Radius | 3 | 8 | 4 |
+| Ring Spacing | 1.2 | 0.85 | 0.85 |
+| Square Spacing | 1.5 | 0.85 | 0.85 |
+| Main Camera Position (X, Y, Z) | (17, 1, -45) | (33, 1, -90.92) | (124, 2, -300) |
+| Main Camera Rotation (X, Y, Z) | (0, 0, 0) | (0, 0, 0) | (0, 0, 0) |
+| LOD Reference Position (X, Y, Z) | (17, 1, -45) | (33, 1, -90.92) | (124, 2, -300) |
+| Medium Distance | 55 | 105 | 280 |
+| Far Distance | 65 | 125 | 330 |
+
+**Shared camera settings for the captures:** Perspective projection, **Vertical FOV 60°**, near/far clipping planes **0.3 / 1000**, Universal Render Pipeline **PC_Renderer**, post-processing enabled, anti-aliasing set to **None**, and camera render shadows enabled. These are camera/scene settings, **not a complete performance-test environment**. The exact Game View resolution and test-machine specifications are not documented here.
+
+### Reproducing a preset
+
+1. Open `Assets/SubScenes/MainSubScene.unity` for editing, then choose `RobotSpawner` and set `Initial Number Of Robots` to the desired count.
+2. On `FormationRoot`, set the Cluster, Ring, and Square values from the table.
+3. On `MainCameraReferencePosition` in the SubScene, set the corresponding **LOD Reference Position**.
+4. On `RobotLodSettings`, set **Medium Distance** and **Far Distance**. Keep the existing near, medium, and far mesh prefab references.
+5. In `Assets/Scenes/MainScene.unity`, position and rotate the **Main Camera** using the table. Use the camera settings described above.
+6. Apply these changes **before entering Play Mode** and let Unity finish the SubScene bake. Then run the scene and switch formations using the UI.
+
+The reference point is intentionally aligned with the camera **at bake time only**. If the camera is moved while the simulation runs, the LOD reference point will not follow it. Robot count is also fixed per spawn run; change the authoring value between runs rather than expecting live respawning.
 
 ## Testing
 
