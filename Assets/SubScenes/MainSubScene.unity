@@ -228,7 +228,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 02a0c8cfbc9d8ec46aabcc695a45585b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmLab.Simulation.Authoring.RobotSpawnerAuthoring
+  m_EditorClassIdentifier: SwarmLab.Simulation::SwarmLab.Simulation.Authoring.RobotSpawnerAuthoring
   _robotPrefab: {fileID: 2400384071441843660, guid: 7ad5b08fb0d6466a91e10813b6a27ca1, type: 3}
   _initialNumberOfRobots: 100000
 --- !u!4 &614196398
@@ -277,7 +277,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5154e1453dee6d545a99b38749297c5d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmLab.Formations.Authoring.SquareSettingsAuthoring
+  m_EditorClassIdentifier: SwarmLab.Formations::SwarmLab.Formations.Authoring.SquareSettingsAuthoring
   _spacing: 0.85
 --- !u!114 &2057708548
 MonoBehaviour:
@@ -290,7 +290,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cab531d13eba22a47b353ae0f3fb96a7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmLab.Formations.Authoring.SphereSettingsAuthoring
+  m_EditorClassIdentifier: SwarmLab.Formations::SwarmLab.Formations.Authoring.RingSettingsAuthoring
   _radius: 4
   _spacing: 0.85
 --- !u!114 &2057708549
@@ -304,7 +304,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 75af27acb1721bd4c91eaa63f74a77a0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmLab.Formations.Authoring.IdleClusterSettingsAuthoring
+  m_EditorClassIdentifier: SwarmLab.Formations::SwarmLab.Formations.Authoring.IdleClusterSettingsAuthoring
   _radius: 10
 --- !u!114 &2057708550
 MonoBehaviour:
@@ -317,7 +317,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 09ed3251e110e664190fccb0876ef9a9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmLab.Formations.Authoring.FormationOriginAuthoring
+  m_EditorClassIdentifier: SwarmLab.Formations::SwarmLab.Formations.Authoring.FormationOriginAuthoring
 --- !u!4 &2057708551
 Transform:
   m_ObjectHideFlags: 0

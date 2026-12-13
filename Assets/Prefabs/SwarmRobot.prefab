@@ -45,7 +45,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 196c6298ee0fb0e449b329d50a31c8e2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmLab.Simulation.Authoring.RobotMovementAuthoring
+  m_EditorClassIdentifier: SwarmLab.Simulation::SwarmLab.Simulation.Authoring.RobotMovementAuthoring
   speed: 2
   steeringStrength: 6
 --- !u!114 &7094670343838765125
@@ -59,7 +59,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2102cbdc44858d94b9637312e816065f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmLab.Simulation.Authoring.RobotAuthoring
+  m_EditorClassIdentifier: SwarmLab.Simulation::SwarmLab.Simulation.Authoring.RobotAuthoring
 --- !u!1 &2560625405367032098
 GameObject:
   m_ObjectHideFlags: 0
